@@ -1,4 +1,8 @@
-# ¿Se puede predecir el dólar en Chile?
+# Proyecto 3: ¿Se puede predecir el dólar en Chile?
+
+> Parte de un portafolio de 3 proyectos de datos: **1** análisis de titulados de informática · **2** [pipeline de indicadores](https://github.com/pablo-1812/pipeline-indicadores-chile), que produce los datos · **3** este modelo.
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pablo-1812/prediccion-dolar-chile/blob/main/notebooks/evaluacion_modelo.ipynb) ← evaluación paso a paso en un notebook
 
 Un modelo de machine learning intenta predecir el cambio porcentual del dólar entre una observación y la siguiente. Lo importante del proyecto no es el pronóstico, sino **medir con honestidad si el modelo le gana a alternativas ingenuas**, usando solo datos que no vio al entrenar.
 
@@ -16,10 +20,10 @@ Un modelo de machine learning intenta predecir el cambio porcentual del dólar e
 
 ## Datos
 
-Usa el CSV que produce el proyecto `pipeline-indicadores-chile` (agrega aquí el enlace a tu repositorio; columnas `codigo`, `fecha`, `valor`), con datos de mindicador.cl. El script acepta una ruta local o la URL "raw" de GitHub:
+Usa el CSV que produce el proyecto `pipeline-indicadores-chile` ([repositorio](https://github.com/pablo-1812/pipeline-indicadores-chile); columnas `codigo`, `fecha`, `valor`), con datos de mindicador.cl. El script acepta una ruta local o la URL "raw" de GitHub:
 
 ```bash
-python evaluar.py --csv https://raw.githubusercontent.com/<usuario>/pipeline-indicadores-chile/main/data/valores.csv
+python evaluar.py --csv https://raw.githubusercontent.com/pablo-1812/pipeline-indicadores-chile/main/data/valores.csv
 ```
 
 Se necesitan al menos unas 270 observaciones del dólar. Si tienes menos, carga más historia en el pipeline con `python actualizar.py --anios 2022 2023 2024 2025 2026`.
@@ -76,6 +80,7 @@ prediccion/modelo.py     variables, walk-forward, métricas, comparación y vere
 evaluar.py               evaluación sobre datos reales; guarda tablas, gráfico y resumen
 simulacion.py            validación del método con datos sintéticos
 app.py                   app web en Streamlit
+notebooks/               evaluacion_modelo.ipynb: la evaluación paso a paso (Colab)
 tests/test_modelo.py     10 pruebas
 data/                    aquí va valores.csv (copiado del pipeline)
 resultados/              salida de evaluar.py
